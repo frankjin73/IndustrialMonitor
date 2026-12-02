@@ -60,6 +60,18 @@ IndustrialMonitor::IndustrialMonitor(QWidget *parent)
         m_tcpStatusLabel->setText(message);
     });
 
+    connect(ui->actionExit, &QAction::triggered, this, &IndustrialMonitor::close);
+
+    connect(ui->actionAbout, &QAction::triggered, this, [this]() {
+        QMessageBox::about(this, "关于 工业监控系统",
+            "<h3>工业监控系统 v1.0.0</h3>"
+            "<p>基于 Qt 6 和 C++ 开发。</p>"
+            "<p>功能：串口采集、实时曲线、报警记录、SQLite存储、TCP 广播。</p>"
+            "<p>作者：金福俊</p>"
+            "<p>Copyright &copy; 2026</p>"
+        );
+    });
+
     //启动远程监控
     connect(ui->actionStartTcp, &QAction::triggered, this, &IndustrialMonitor::actionStartTcpTriggered);
 
